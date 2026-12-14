@@ -1,5 +1,8 @@
 import axios from 'axios'
 import {useState} from 'react'
+import { getToken } from '../api/auth';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function TaskForm({onTaskCreated}){
     const [title, setTitle]=useState('');
     const [email, setEmail]=useState('');
@@ -7,7 +10,13 @@ function TaskForm({onTaskCreated}){
     
     const handleSubmit = async (e)=>{
         e.preventDefault();
-        const {data} = await axios.post("/tasks", {title, email, priority})
+        const {data} = await axios.post(`${API_URL}/tasks`, {title, email, priority},
+            {
+                headers:{
+                    Authorization: 'Bearer ' + getToken()
+                }
+            }
+        )
         onTaskCreated(data);
         setTitle('');
         setEmail('');

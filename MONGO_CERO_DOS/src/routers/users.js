@@ -1,6 +1,7 @@
 const mongoose=require('mongoose');
 const express=require('express');
-const User=require('../Models/User')
+const User=require('../Models/User');
+const { restrictTo } = require('../middleware/auth');
 const userRouter=express.Router();
 
 userRouter.get('/', async(req,res)=>{
@@ -45,7 +46,7 @@ userRouter.put('/:id',async(req,res)=>{
     res.json(user)
 })
 
-userRouter.delete('/:id',async(req,res)=>{
+userRouter.delete('/:id', restrictTo('admin'),async(req,res)=>{
     await User.findByIdAndDelete(req.params.id);
     res.json({
         message:"Uusario eleiminado"

@@ -1,5 +1,6 @@
 const express=require('express');
 const Task=require('../Models/Task');
+const { restrictTo } = require('../middleware/auth');
 const taskRouter=express.Router();
 
 taskRouter.get('/',async(req,res)=>{
@@ -61,7 +62,7 @@ taskRouter.put('/:id',async(req,res)=>{
     
 })
 
-taskRouter.delete('/:id',async(req,res)=>{
+taskRouter.delete('/:id', async(req,res)=>{
     try{
         await Task.findByIdAndDelete(req.params.id);
         return res.json({message:'Tarea eliminada'});

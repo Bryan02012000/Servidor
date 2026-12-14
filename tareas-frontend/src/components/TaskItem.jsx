@@ -1,5 +1,7 @@
 import {useState} from 'react';
 import axios from 'axios';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+import { getToken } from '../api/auth';
 
 function TaskItem({task, onDelete, onUpdate}){
     const [editing, setEditing] = useState(false);
@@ -9,7 +11,13 @@ function TaskItem({task, onDelete, onUpdate}){
 
     const toggleDone = async()=>{
         try{
-            const{data}=await axios.put('/tasks/'+task._id,{done:!estaCompletada});
+            const{data}=await axios.put(`${API_URL}/tasks/${task._id}`,{done:!estaCompletada},
+                {
+                    headers:{
+                        Authorization: 'Bearer ' + getToken()
+                    }
+                }
+            );
             onUpdate(data);
         }catch(err){
             console.error("Error al actualizar datos: "+err)
@@ -19,7 +27,13 @@ function TaskItem({task, onDelete, onUpdate}){
     const saveTitle = async()=>{
         if(!title.trim()) return setEditing(false);
         try{
-            const{data}=await axios.put('/tasks/'+task._id,{title});
+            const{data}=await axios.put(`${API_URL}/tasks/${task._id}`,{title},
+                {
+                    headers:{
+                        Authorization: 'Bearer ' + getToken()
+                    }
+                }
+            );
             onUpdate(data);
             setEditing(false);
         }catch(err){

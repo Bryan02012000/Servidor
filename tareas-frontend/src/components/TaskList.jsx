@@ -2,12 +2,18 @@ import { useState, useEffect } from "react";
 import axios from 'axios'
 import TaskItem from "./TaskItem";
 import TaskForm from "./TaskForm";
+import { getToken } from "../api/auth";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 function TaskList(){
     const [task, setTask]=useState([]);
     const [loading, setLoading]=useState(true);
     useEffect(()=>{
-        axios.get('/tasks')
+        axios.get(`${API_URL}/tasks`,{
+            headers:{
+                Authorization:'Bearer '+getToken()
+            }
+        })
         .then(res=>{
             setTask(res.data);
             setLoading(false);
@@ -25,7 +31,11 @@ function TaskList(){
     };
 
     const handleDelete = async (id)=>{
-        await axios.delete('/tasks/'+id);
+        await axios.delete(`${API_URL}/tasks/${id}`,{
+            headers:{
+                Authorization:'Bearer '+getToken()
+            }
+        });
         setTask(task.filter(task => task._id !== id))
     }
 

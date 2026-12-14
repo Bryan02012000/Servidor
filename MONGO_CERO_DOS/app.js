@@ -1,14 +1,21 @@
 const mongoose=require('mongoose');
 const express=require('express');
+const cors = require('cors');
 require('dotenv').config();
 const userRouter=require('./src/routers/users');
 const taskRouter=require('./src/routers/tasks');
+//const uploadRoutes = require('./src/routers/upload');
+const {protect} = require('./src/middleware/auth');
+const authRoutes = require('./src/routers/auth');
 
 const app=express();
+app.use(cors());
 app.use(express.json());
 
-app.use('/users',userRouter);
-app.use('/tasks',taskRouter);
+app.use('/users',protect,userRouter);
+app.use('/tasks',protect,taskRouter);
+//app.use("/upload",protect, uploadRoutes);
+app.use('/auth', authRoutes);
 
 mongoose.connect(process.env.MONGO_URI)
 .then(()=>{
