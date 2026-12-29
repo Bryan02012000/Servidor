@@ -2,6 +2,7 @@ import {useState, useEffect} from 'react';
 import axios from 'axios';
 import OrderItem from './OrderItem';
 import OrderForm from './OrderFrom';
+const API_URL = import.meta.env.VITE_API_URL || "https://reservas-api-ofl4.onrender.com";
 
 function OrderList(){
 
@@ -10,7 +11,7 @@ function OrderList(){
 
     useEffect(()=>{
         const token = localStorage.getItem('token');
-        axios.get('/api/orders', {
+        axios.get(`${API_URL}/api/orders`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -33,7 +34,7 @@ function OrderList(){
 
     const handleDelete = async (id) => {
         const token = localStorage.getItem('token');
-         await axios.delete(`/api/orders/${id}`, {
+         await axios.delete(`${API_URL}/api/orders/${id}`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }

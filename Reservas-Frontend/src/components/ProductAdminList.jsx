@@ -2,6 +2,8 @@ import {useState, useEffect} from 'react';
 import axios from 'axios';
 import ProductAdminItem from './ProductAdminItem';
 import ProductForm from './ProductForm';
+const API_URL = import.meta.env.VITE_API_URL || "https://reservas-api-ofl4.onrender.com";
+
 
 
 function ProductAdminList(){
@@ -10,7 +12,7 @@ function ProductAdminList(){
     const [loading,setLoading]=useState(true);
 
     useEffect(()=>{
-        axios.get('/api/products', {
+        axios.get(`${API_URL}/api/products`, {
             headers: {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
             }
@@ -32,7 +34,7 @@ function ProductAdminList(){
     };
 
     const handleDelete = async (id) => {
-    await axios.delete(`/api/products/${id}`, {
+    await axios.delete(`${API_URL}/api/products/${id}`, {
         headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
         }

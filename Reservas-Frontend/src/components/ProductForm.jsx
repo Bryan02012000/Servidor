@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from 'axios';
+const API_URL = import.meta.env.VITE_API_URL || "https://reservas-api-ofl4.onrender.com";
 
 function ProductForm({onProductCreated}){
     const [nombre, setNombre]=useState('');
@@ -11,7 +12,7 @@ function ProductForm({onProductCreated}){
     const handleSubmit= async(e)=>{
         e.preventDefault(); //para detener el comportamiento antiguo y que react mantenga el control sin parpadear
         const token=localStorage.getItem('token');
-        const {data} = await axios.post('/api/products',{name:nombre, description:descripcion, price:Number(precio), category:categoria, stock:Number(stock)}, {
+        const {data} = await axios.post(`${API_URL}/api/products`,{name:nombre, description:descripcion, price:Number(precio), category:categoria, stock:Number(stock)}, {
             headers: {
                 Authorization: `Bearer ${token}`
             }

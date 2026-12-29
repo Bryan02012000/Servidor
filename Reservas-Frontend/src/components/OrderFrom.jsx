@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from 'axios';
+const API_URL = import.meta.env.VITE_API_URL || "https://reservas-api-ofl4.onrender.com";
 
 function OrderForm({onOrderCreated}){
     const [user, setUsers]=useState([]);//
@@ -14,7 +15,7 @@ function OrderForm({onOrderCreated}){
     // Cargar usuarios y productos para los <select>
     useEffect(() => {
         const token=localStorage.getItem('token');
-        axios.get("/api/users", {
+        axios.get(`${API_URL}/api/users`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -22,7 +23,7 @@ function OrderForm({onOrderCreated}){
             .then((res) => setUsers(res.data))
             .catch((err) => console.error("Error al cargar usuarios:", err));
 
-        axios.get("/api/products", {
+        axios.get(`${API_URL}/api/products`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -55,7 +56,7 @@ function OrderForm({onOrderCreated}){
 
         try{
             const token = localStorage.getItem('token');
-            const {data} = await axios.post('/api/orders',{
+            const {data} = await axios.post(`${API_URL}/api/orders`,{
                 user:userId,
                 items:[
                     {
